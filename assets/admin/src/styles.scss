@@ -1,0 +1,555 @@
+/*
+ * Everything is scoped to `body.toplevel_page_kelune-smtp` — the body class WordPress
+ * derives from the menu slug, and the element Mantine portals render into.
+ *
+ * `mantine-` is rewritten to `kelune-smtp-mantine-` at build time
+ * (renameMantineNamespace in vite.config.ts). Write plain Mantine names here.
+ *
+ * Naming: custom classes `kelune-smtp-cc-<name>`, mount node `#kelune-smtp-admin-app`,
+ * non-class names (custom properties, keyframes) plain `kelune-smtp-`.
+ */
+
+body.toplevel_page_kelune-smtp {
+  /*
+   * Mantine resets <body> globally; restore WordPress' own body styling. Mantine's
+   * theme variables land here too (cssVariablesSelector in App.tsx).
+   */
+  & {
+    /* Viewport less the admin bar and the footer padding #wpbody-content reserves. */
+    --kelune-smtp-content-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px) - 65px);
+
+    background: #f0f0f1;
+    color: #3c434a;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell,
+      "Helvetica Neue", sans-serif;
+    font-size: 13px;
+    line-height: 1.4em;
+  }
+
+  @media screen and (max-width: 782px) {
+    & {
+      --kelune-smtp-content-height: calc(100vh - var(--wp-admin--admin-bar--height, 46px) - 100px);
+    }
+  }
+
+  /* Plugin screens only: this stylesheet is enqueued on those pages alone. */
+  #wpcontent,
+  .auto-fold #wpcontent {
+    padding-left: 0;
+  }
+
+  #kelune-smtp-admin-app {
+    position: relative;
+    box-sizing: border-box;
+    font-family: var(--mantine-font-family);
+    /* 14px so plain text matches Mantine's --mantine-font-size-sm. */
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5715;
+    /* The macOS default (subpixel) renders this stack heavier and rougher. */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Figures line up in tables and stat cards. */
+    font-variant-numeric: tabular-nums;
+    color: #14231d;
+    min-height: var(--kelune-smtp-content-height);
+    margin: 0;
+    padding: 0;
+  }
+
+  #kelune-smtp-admin-app *,
+  #kelune-smtp-admin-app *::before,
+  #kelune-smtp-admin-app *::after {
+    box-sizing: border-box;
+  }
+
+  #kelune-smtp-admin-app a {
+    color: inherit;
+  }
+
+  .kelune-smtp-cc-wrap {
+    margin: 0;
+  }
+
+  /* Timestamps and action buttons read as one unit; wrapping them mid-cell turns
+     every row into two lines and makes the table hard to scan. The columns are
+     the last two in every table, so nothing else has to give way for them. */
+  #kelune-smtp-admin-app .kelune-smtp-cc-cell-nowrap {
+    white-space: nowrap;
+  }
+
+  .kelune-smtp-cc-app-shell {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* Full-bleed bar; only the row inside it lines up with the app shell. */
+  .kelune-smtp-cc-header {
+    background: #fff;
+    border-bottom: 1px solid rgba(27, 77, 62, 0.12);
+    margin-bottom: 0;
+  }
+
+  .kelune-smtp-cc-header__inner {
+    display: flex;
+    align-items: center;
+    /* One 8px rhythm between the nav links and the Email Test button. */
+    gap: 8px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--mantine-spacing-sm) var(--mantine-spacing-lg);
+  }
+
+  #kelune-smtp-admin-app .kelune-smtp-cc-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    /* Wordmark only; the tile mark paints its own brand colours. */
+    color: #1b4d3e;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  /* The 30px glyph is taller than the 20px wordmark; stop it stretching the row. */
+  #kelune-smtp-admin-app .kelune-smtp-cc-brand svg {
+    flex-shrink: 0;
+  }
+
+  #kelune-smtp-admin-app .kelune-smtp-cc-brand:hover,
+  #kelune-smtp-admin-app .kelune-smtp-cc-brand:focus {
+    color: #163f33;
+  }
+
+  .kelune-smtp-cc-nav {
+    display: flex;
+    gap: 8px;
+    flex: 1;
+    flex-wrap: wrap;
+    /* Push the links to the far end so they sit next to the Email Test button. */
+    justify-content: flex-end;
+  }
+
+  .kelune-smtp-cc-nav a,
+  .kelune-smtp-cc-drawer-nav a {
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    color: #314640;
+    font-weight: 500;
+  }
+
+  .kelune-smtp-cc-nav a.kelune-smtp-cc-nav-active,
+  .kelune-smtp-cc-nav a:hover,
+  .kelune-smtp-cc-drawer-nav a.kelune-smtp-cc-nav-active,
+  .kelune-smtp-cc-drawer-nav a:hover {
+    background: rgba(27, 77, 62, 0.1);
+    color: #1b4d3e;
+  }
+
+  /* Below 992px the nav moves into a drawer, leaving a hamburger in the bar. */
+  .kelune-smtp-cc-nav-toggle {
+    display: none;
+  }
+
+  .kelune-smtp-cc-drawer-nav {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    gap: 4px;
+    overflow-y: auto;
+    padding: var(--mantine-spacing-md);
+  }
+
+  /* Once the nav is hidden, the actions need their own auto margin. */
+  .kelune-smtp-cc-header__actions {
+    margin-inline-start: auto;
+  }
+
+  @media (max-width: 991px) {
+    .kelune-smtp-cc-nav,
+    .kelune-smtp-cc-header__test {
+      display: none;
+    }
+
+    .kelune-smtp-cc-nav-toggle {
+      display: inline-flex;
+    }
+  }
+
+  .kelune-smtp-cc-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* Dashboard chart row, 2:1 (trend / share). Single column below 992px. */
+  .kelune-smtp-cc-chart-grid {
+    display: grid;
+    gap: 16px;
+    align-items: stretch;
+    margin-bottom: var(--mantine-spacing-lg);
+    grid-template-columns: 2fr 1fr;
+  }
+
+  /* The ring takes the row height the trend chart sets and centres in it. */
+  .kelune-smtp-cc-share-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .kelune-smtp-cc-share-card__ring {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media (max-width: 991px) {
+    .kelune-smtp-cc-chart-grid {
+      grid-template-columns: 1fr;
+    }
+    .kelune-smtp-cc-stat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kelune-smtp-cc-header__inner {
+      flex-wrap: wrap;
+    }
+  }
+
+  /* Below Mantine's xs breakpoint (36em / 576px). */
+  @media (max-width: 575px) {
+    .kelune-smtp-cc-stat-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Portalled layers render on <body>, outside #kelune-smtp-admin-app. */
+  .mantine-Modal-root,
+  .mantine-Drawer-root,
+  .mantine-Popover-dropdown,
+  .mantine-Menu-dropdown,
+  .mantine-Combobox-dropdown,
+  .mantine-Notifications-root {
+    font-family: var(--mantine-font-family);
+    font-size: 14px;
+    line-height: 1.5715;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-variant-numeric: tabular-nums;
+    color: #14231d;
+  }
+
+  /* Same typography, but the tooltip keeps Mantine's own light-on-dark colour. */
+  .mantine-Tooltip-tooltip {
+    font-family: var(--mantine-font-family);
+    font-size: var(--mantine-font-size-sm);
+    line-height: 1.5715;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .mantine-Modal-root *,
+  .mantine-Modal-root *::before,
+  .mantine-Modal-root *::after,
+  .mantine-Drawer-root *,
+  .mantine-Drawer-root *::before,
+  .mantine-Drawer-root *::after,
+  .mantine-Combobox-dropdown *,
+  .mantine-Popover-dropdown * {
+    box-sizing: border-box;
+  }
+
+  .mantine-Modal-overlay,
+  .mantine-Drawer-overlay {
+    background: rgba(9, 20, 16, 0.55);
+  }
+
+  /* Toasts would cover the fixed admin bar; start them below it. */
+  .mantine-Notifications-root[data-position='top-center'] {
+    top: calc(var(--wp-admin--admin-bar--height, 32px) + var(--mantine-spacing-md));
+  }
+
+  .mantine-Modal-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+
+  .mantine-Modal-content {
+    background: #fff;
+    box-shadow: 0 24px 60px rgba(9, 20, 16, 0.28);
+    max-height: calc(100vh - 48px);
+  }
+
+  .mantine-Drawer-content {
+    background: #fff;
+  }
+
+  /* WordPress resets form controls globally; restore Mantine's own look. */
+  .mantine-Modal-root input,
+  .mantine-Modal-root select,
+  .mantine-Modal-root textarea,
+  .mantine-Drawer-root input,
+  .mantine-Drawer-root select,
+  .mantine-Drawer-root textarea {
+    box-shadow: none;
+    min-height: 0;
+  }
+
+  /* Boot spinner printed by PHP before React mounts. */
+  .kelune-smtp-cc-boot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--kelune-smtp-content-height);
+  }
+
+  .kelune-smtp-cc-spinner {
+    width: 44px;
+    height: 44px;
+    border: 3px solid rgba(27, 77, 62, 0.15);
+    border-top-color: #1b4d3e;
+    border-radius: 50%;
+    animation: kelune-smtp-spin 0.8s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kelune-smtp-cc-spinner {
+      animation-duration: 2.4s;
+    }
+  }
+
+  /* Dialog form: the field list is the only scrolling region. */
+  .kelune-smtp-cc-dialog-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .kelune-smtp-cc-dialog-form__fields {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--mantine-spacing-md);
+  }
+
+  .kelune-smtp-cc-dialog-footer {
+    flex: none;
+    min-height: 0;
+    padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+    border-top: 1px solid var(--mantine-color-gray-3);
+    background: var(--mantine-color-body);
+  }
+
+  /* Mantine zeroes a dialog body's top padding under a header; this app's header is
+     tighter, so restore it. Inline `padding: 0` still wins. */
+  .mantine-Modal-body,
+  .mantine-Drawer-body {
+    padding-top: var(--mb-padding, var(--mantine-spacing-md));
+  }
+
+  /*
+   * WP's forms.css styles bare elements at a higher specificity than Mantine's
+   * single-class rules, so it wins. These restore Mantine's values by re-reading
+   * its own custom properties, so sizes and variants keep working.
+   */
+  & .mantine-Input-input {
+    box-shadow: none;
+    color: var(--input-color);
+    border: calc(0.0625rem * var(--mantine-scale)) solid var(--input-bd);
+    background-color: var(--input-bg);
+    height: var(--input-size);
+    min-height: var(--input-height);
+    line-height: var(--input-line-height);
+    font-size: var(--input-fz, var(--mantine-font-size-sm));
+    border-radius: var(--input-radius);
+    padding-inline-start: var(--input-padding-inline-start);
+    padding-inline-end: var(--input-padding-inline-end);
+    padding-top: var(--input-padding-y, 0);
+    padding-bottom: var(--input-padding-y, 0);
+  }
+
+  & .mantine-Input-input:focus,
+  & .mantine-Input-input:focus-within {
+    border-color: var(--input-bd-focus);
+    box-shadow: none;
+    outline: none;
+  }
+
+  & .mantine-Checkbox-input {
+    appearance: none;
+    width: var(--checkbox-size);
+    min-width: var(--checkbox-size);
+    height: var(--checkbox-size);
+    min-height: var(--checkbox-size);
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    border: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-gray-4);
+    background-color: var(--mantine-color-white);
+    border-radius: var(--checkbox-radius, var(--mantine-radius-default));
+  }
+
+  & .mantine-Checkbox-input:checked,
+  & .mantine-Checkbox-input[data-indeterminate] {
+    background-color: var(--checkbox-color);
+    border-color: var(--checkbox-color);
+  }
+
+  /* Form section labels read as headings, so bump them off Mantine's xs default. */
+  & .mantine-Divider-label {
+    font-size: var(--mantine-font-size-sm);
+  }
+
+  /* The Switch body is a <label>, block-level in Mantine, so it stretched across
+     the Stack and the whole row toggled. inline-flex shrinks it to its content. */
+  & .mantine-Switch-body {
+    display: inline-flex;
+  }
+
+  /* The switch input is a hidden control behind Mantine's track. */
+  & .mantine-Switch-input {
+    width: 0;
+    min-width: 0;
+    height: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  /* WP paints a dashicon tick on checked boxes; Mantine draws its own SVG. */
+  & .mantine-Checkbox-input::before,
+  & .mantine-Switch-input::before {
+    content: none;
+  }
+
+  /* overflow keeps the header corners inside the card radius. */
+  .kelune-smtp-cc-table-card {
+    overflow: hidden;
+  }
+
+  /* More columns than a narrow screen fits, so the card scrolls sideways. */
+  .kelune-smtp-cc-table-card .mantine-Table-scrollContainer {
+    overflow-x: auto;
+  }
+
+  /* Headings stay on one line, whatever the translation length. */
+  .kelune-smtp-cc-table-card table thead th {
+    white-space: nowrap;
+  }
+
+  /* One cell box for every table: 1rem all round, no fixed height. */
+  #kelune-smtp-admin-app table :is(th, td) {
+    padding: 1rem;
+  }
+
+  /* One size per cell and everything in it — Mantine's Text would otherwise set its
+     own md scale over it. Emphasis is weight. Badges are exempted and sized below. */
+  #kelune-smtp-admin-app table :is(th, td) {
+    font-size: var(--mantine-font-size-sm);
+  }
+
+  #kelune-smtp-admin-app table :is(th, td) *:not(.mantine-Badge-root, .mantine-Badge-root *) {
+    font-size: inherit;
+  }
+
+  /* Badges drop to xs so a chip does not read as body text; height follows content,
+     and uppercasing and label ellipsis are off (they turned "Healthy" into "HEALT…"). */
+  #kelune-smtp-admin-app table :is(th, td) .mantine-Badge-root {
+    --badge-height: auto;
+    --badge-padding-x: 0.5rem;
+    font-size: var(--mantine-font-size-xs);
+    padding-block: 0.125rem;
+    max-width: none;
+    font-weight: 500;
+    text-transform: none;
+  }
+
+  #kelune-smtp-admin-app table :is(th, td) .mantine-Badge-label {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+
+  /* Header cells use the app's 500 emphasis, not Mantine's bold. */
+  #kelune-smtp-admin-app table thead th {
+    font-weight: 500;
+  }
+
+  .kelune-smtp-cc-table-footer {
+    padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+    border-top: 1px solid var(--mantine-color-gray-3);
+  }
+
+  /* Busy overlay: covers the plugin's area only, and sits below dialogs so a
+     drawer's own save keeps its form visible. */
+  .kelune-smtp-cc-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 300;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    background: rgba(240, 240, 241, 0.6);
+  }
+
+  .kelune-smtp-cc-overlay .kelune-smtp-cc-spinner {
+    /* Sticks in view while the overlay scrolls with a long page. */
+    position: sticky;
+    top: 45vh;
+  }
+
+  /* Room under a field label. .mantine-InputWrapper-label excludes the inline
+     Checkbox / Switch / Radio labels, which sit beside their control. */
+  & .mantine-InputWrapper-label,
+  & .mantine-InputWrapper-description {
+    margin-bottom: 8px;
+  }
+
+  /* A description belongs to its label, so keep that pair tighter. */
+  & .mantine-InputWrapper-label + .mantine-InputWrapper-description {
+    margin-top: -4px;
+  }
+
+  /* One weight for every field label: Mantine ships the two kinds differently. */
+  & .mantine-InputWrapper-label,
+  & .mantine-Checkbox-label,
+  & .mantine-Switch-label,
+  & .mantine-Radio-label {
+    font-weight: 500;
+  }
+
+  /* The wrapper inherits a line box taller than the control; zero it so the box
+     sizes to itself. */
+  & .mantine-Checkbox-inner,
+  & .mantine-Radio-inner {
+    line-height: 0;
+  }
+
+  /* Drop WP's blue focus ring; Mantine's own :focus-visible outline stays. */
+  & [class*='mantine-']:focus {
+    box-shadow: none;
+  }
+
+  /* The same WP rule squares the corners; re-apply the component's own radius. */
+  & a[class*='mantine-']:focus {
+    border-radius: var(--button-radius, var(--ai-radius, var(--mantine-radius-default)));
+  }
+}
+
+@keyframes kelune-smtp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
